@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Slutty Neon Paradise 🔥</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;700&display=swap');
+        body {
+            background: linear-gradient(135deg, #ff0066, #ff00ff, #00ffcc, #ffcc00);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            animation: bgPulse 5s infinite alternate;
+        }
+        @keyframes bgPulse {
+            0% { background: linear-gradient(135deg, #ff0066, #ff00ff, #00ffcc, #ffcc00); }
+            100% { background: linear-gradient(135deg, #ffcc00, #00ffcc, #ff00ff, #ff0066); }
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .lang-selector {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .lang-button {
+            background: rgba(255, 0, 255, 0.4);
+            border: 2px solid #ff00ff;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: #ffffff;
+            cursor: pointer;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 15px #ff00ff;
+        }
+        .lang-button:hover {
+            background: #ff00ff;
+            box-shadow: 0 0 20px #ff00ff;
+            transform: scale(1.1);
+        }
+        .lang-button.active {
+            background: #ff00ff;
+            border-color: #00ffcc;
+            box-shadow: 0 0 25px #00ffcc;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        .tab-button {
+            background: rgba(255, 0, 255, 0.4);
+            border: 3px solid #ff00ff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            color: #ffffff;
+            cursor: pointer;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 20px #ff00ff;
+        }
+        .tab-button:hover {
+            background: #ff00ff;
+            transform: scale(1.15);
+            box-shadow: 0 0 30px #ff00ff;
+        }
+        .tab-button.active {
+            background: #ff00ff;
+            border-color: #00ffcc;
+            box-shadow: 0 0 35px #00ffcc;
+        }
+        .tab-content {
+            display: none;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.7);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .card {
+            background: rgba(255, 0, 255, 0.2);
+            border: 3px solid #00ffcc;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 0 40px #ff00ff;
+            background: rgba(255, 0, 255, 0.3);
+        }
+        .card h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: #ff00ff;
+            text-shadow: 0 0 20px #ff00ff;
+            margin-bottom: 1rem;
+        }
+        .card p {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .channel-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 1rem;
+            border: 3px solid #ff00ff;
+            box-shadow: 0 0 20px #ff00ff;
+            transition: all 0.3s ease;
+        }
+        .channel-photo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #00ffcc;
+        }
+        .channel-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        a {
+            color: #00ffcc;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px #00ffcc;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+        a:hover {
+            color: #ffcc00;
+            text-shadow: 0 0 20px #ffcc00;
+            background: rgba(255, 204, 0, 0.2);
+        }
+        .emoji {
+            font-size: 2.5rem;
+            margin-right: 0.75rem;
+        }
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 5rem;
+            text-align: center;
+            color: #ff00ff;
+            text-shadow: 0 0 40px #ff00ff, 0 0 60px #00ffcc;
+            margin-bottom: 3rem;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            font-family: 'Bebas Neue', cursive;
+            color: #ffcc00;
+            font-size: 2rem;
+            text-shadow: 0 0 20px #ffcc00;
+        }
+        .neon-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.3), transparent);
+            opacity: 0.4;
+            pointer-events: none;
+            animation: glowPulse 3s infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% { opacity: 0.4; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-selector">
+        <button class="lang-button active" data-lang="ru">Русский</button>
+        <button class="lang-button" data-lang="en">English</button>
+    </div>
+    <div class="container">
+        <h1 data-lang-key="title">🔥 Slutty Neon Paradise 🔥</h1>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="vip" data-lang-key="vip">👑 VIP SLUTS</button>
+            <button class="tab-button" data-tab="hentai" data-lang-key="hentai">🔥 HENTAI WHORES</button>
+            <button class="tab-button" data-tab="tiktok" data-lang-key="tiktok">🎥 TIKTOK TEASE</button>
+            <button class="tab-button" data-tab="english" data-lang-key="english">🌍 ENGLISH BITCHES</button>
+            <button class="tab-button" data-tab="asian" data-lang-key="asian">🍜 ASIAN SLUTS</button>
+            <button class="tab-button" data-tab="russian" data-lang-key="russian">🇷🇺 RUSSIAN WHORES</button>
+            <button class="tab-button" data-tab="lgbt" data-lang-key="lgbt">🏳️‍🌈 LGBT LUST</button>
+            <button class="tab-button" data-tab="erotica" data-lang-key="erotica">🔥 EROTIC VIXENS</button>
+            <button class="tab-button" data-tab="bdsm" data-lang-key="bdsm">⛓ BDSM BABES</button>
+            <button class="tab-button" data-tab="crypto" data-lang-key="crypto">💸 CRYPTO KINGS</button>
+        </div>
+
+        <div id="vip" class="tab-content active">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="vip">VIP SLUTS</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>AlynaSiren</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=AlynaSiren+Channel" alt="AlynaSiren Channel Photo"></div>
+                <p data-lang-key="vip_alynasiren_desc">Сочная шлюха для твоих грязных фантазий!</p>
+                <p>
+                    <a href="https://t.me/+8WqLjqrstL45Y2Y6" target="_blank" data-lang-key="private">Приватка</a> | 
+                    <a href="https://t.me/AlynaSiren" target="_blank" data-lang-key="contact">Связаться</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>Karina</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Karina+Channel" alt="Karina Channel Photo"></div>
+                <p data-lang-key="vip_karina_desc">Горячая сучка, готовая к хардкору!</p>
+                <p>
+                    <a href="https://t.me/+wcz5n9kAJMdhM2Ji" target="_blank" data-lang-key="private">Приватка</a> | 
+                    <a href="https://t.me/kar1nasex" target="_blank" data-lang-key="contact">Связаться</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>Love XXX</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Love+XXX+Channel" alt="Love XXX Channel Photo"></div>
+                <p data-lang-key="vip_lovexxx_desc">Любовь без границ, только для тебя!</p>
+                <p>
+                    <a href="https://t.me/+oUnJlPZt2G82YTAy" target="_blank" data-lang-key="private">Приватка</a> | 
+                    <a href="https://t.me/nymatang" target="_blank" data-lang-key="contact">Связаться</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>LustVika</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=LustVika+Channel" alt="LustVika Channel Photo"></div>
+                <p data-lang-key="vip_lustvika_desc">Похотливая Вика для твоих утех!</p>
+                <p>
+                    <a href="https://t.me/+11cBi-XhradlZTky" target="_blank" data-lang-key="private">Приватка</a> | 
+                    <a href="https://t.me/LustVika" target="_blank" data-lang-key="contact">Связаться</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="hentai" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="hentai">HENTAI WHORES</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Hentai+Channel" alt="Hentai Channel Photo"></div>
+                <p data-lang-key="hentai_desc">Аниме-шлюхи в диких, нецензурных оргиях! 😈</p>
+                <p>
+                    <a href="https://t.me/+yJ6kuqDPbsJiZjQy" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+-v_pwcgbdks5M2Iy" target="_blank" data-lang-key="vip_access">VIP Оргия</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="tiktok" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="tiktok">TIKTOK TEASE</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">😈</span>TIK TOK CX</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=TIK+TOK+CX+Channel" alt="TIK TOK CX Channel Photo"></div>
+                <p data-lang-key="tiktok_cx_desc">Короткие, сочные аниме-видео для моментального кайфа! 💥</p>
+                <p>
+                    <a href="https://t.me/+36esxwETLXJmMzUy" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+ZhRHmfCVj35lYTEy" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>VIPLIX</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=VIPLIX+Channel" alt="VIPLIX Channel Photo"></div>
+                <p data-lang-key="tiktok_viplx_desc">Эксклюзивные клипы, от которых твой член запульсирует! 😏</p>
+                <p>
+                    <a href="https://t.me/+QIXGJWP49ac1OTg6" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+kkq8v-TgfpUyNWEy" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">💥</span>HotPulse 18+</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=HotPulse+Channel" alt="HotPulse Channel Photo"></div>
+                <p data-lang-key="tiktok_hotpulse_desc">Грязный рай с эксклюзивными короткими видео! 🔥</p>
+                <p>
+                    <a href="https://t.me/+376Jtw82KmowZTgy" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+pn5BjnPo4jA3N2Ni" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">💥</span>NoRulesTok</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=NoRulesTok+Channel" alt="NoRulesTok Channel Photo"></div>
+                <p data-lang-key="tiktok_norulestok_desc">Запретные короткие видео для диких желаний! 🚀</p>
+                <p>
+                    <a href="https://t.me/+FR6NQkR1l2kxNTk6" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+EVKIvU503g44YmEy" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="english" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="english">ENGLISH BITCHES</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>LOKOPORN</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=LOKOPORN+Channel" alt="LOKOPORN Channel Photo"></div>
+                <p data-lang-key="english_lokoporn_desc">Жесткие шлюхи без тормозов! 😏</p>
+                <p>
+                    <a href="https://t.me/+nOi2ij7pPfFmZGNi" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+WvDNjpnBgTJhNThi" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="asian" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="asian">ASIAN SLUTS</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>CLUB666SEX</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=CLUB666SEX+Channel" alt="CLUB666SEX Channel Photo"></div>
+                <p data-lang-key="asian_club666sex_desc">Горячие азиатки в эксклюзивных видео! 💦</p>
+                <p>
+                    <a href="https://t.me/+JOiWBIyR2d5iZjcy" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+2ach1vRZajg1ZWEy" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="russian" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="russian">RUSSIAN WHORES</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>HUBLOL</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=HUBLOL+Channel" alt="HUBLOL Channel Photo"></div>
+                <p data-lang-key="russian_hublol_desc">Сочные русские шлюхи для жесткого кайфа! 💥</p>
+                <p>
+                    <a href="https://t.me/+gSSLxH72hmc0Mzdi" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+RWzJ8ewuWNZmOThi" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">💥</span>Фапач</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Фапач+Channel" alt="Фапач Channel Photo"></div>
+                <p data-lang-key="russian_fapach_desc">Русские сучки для быстрого оргазма! 😈</p>
+                <p>
+                    <a href="https://t.me/+MsfMpID8LfE1YTcy" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+cmKsBflqq902MDZi" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="lgbt" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="lgbt">LGBT LUST</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🏳️‍🌈</span>LesbianLAV</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=LesbianLAV+Channel" alt="LesbianLAV Channel Photo"></div>
+                <p data-lang-key="lgbt_lesbianlav_desc">Горячие лесбийские сучки в эксклюзивных видео! 🔥</p>
+                <p>
+                    <a href="https://t.me/+hE8yMUfmdpVmOTAy" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+qDXBZm9NG6BhNTcy" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">💥</span>Transsexual Addicction 18+</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Transsexual+Channel" alt="Transsexual Channel Photo"></div>
+                <p data-lang-key="lgbt_trans_desc">Эксклюзивные транс-шлюхи для максимального кайфа! 😏</p>
+                <p>
+                    <a href="https://t.me/+ac7UDSYrwy84M2I1" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+NW_uZ2ymWfxmNGZi" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🌈</span>Real Men Hub</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Real+Men+Hub+Channel" alt="Real Men Hub Channel Photo"></div>
+                <p data-lang-key="lgbt_menhub_desc">Горячие гей-шлюхи в диких видео! 💦</p>
+                <p>
+                    <a href="https://t.me/+iZjMVt9y6TxlZDcy" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="erotica" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="erotica">EROTIC VIXENS</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🔥</span>LotusLust</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=LotusLust+Channel" alt="LotusLust Channel Photo"></div>
+                <p data-lang-key="erotica_lotuslust_desc">Чувственные азиатские шлюхи для твоего кайфа! 💋</p>
+                <p>
+                    <a href="https://t.me/+HK7g8sS-fJFmMTIy" target="_blank" data-lang-key="join">Зайти</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">💥</span>Red Veiuh</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Red+Veiuh+Channel" alt="Red Veiuh Channel Photo"></div>
+                <p data-lang-key="erotica_redveiuh_desc">Эротические сучки для чистого удовольствия! 😘</p>
+                <p>
+                    <a href="https://t.me/+t0jT3gv24Lw5MWI6" target="_blank" data-lang-key="join">Зайти</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="bdsm" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="bdsm">BDSM BABES</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">⛓</span>BLACK COLLAR</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=BLACK+COLLAR+Channel" alt="BLACK COLLAR Channel Photo"></div>
+                <p data-lang-key="bdsm_blackcollar_desc">Экстремальные BDSM-шлюхи для смелых! 🔥</p>
+                <p>
+                    <a href="https://t.me/+kkPAcO8aoLUzOWVi" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/+zFF_qeub2xg0ZmFi" target="_blank" data-lang-key="vip_access">VIP Доступ</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="crypto" class="tab-content">
+            <h2 class="text-2xl font-semibold mb-4" data-lang-key="crypto">CRYPTO KINGS</h2>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">💸</span>Binakx</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=Binakx+Channel" alt="Binakx Channel Photo"></div>
+                <p data-lang-key="crypto_binakx_desc">Сигналы и новости для твоего бабла! 📈</p>
+                <p>
+                    <a href="https://t.me/Binakx" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/CryptoSenseiTG_bot" target="_blank" data-lang-key="learn_crypto">Учить крипту</a>
+                </p>
+            </div>
+            <div class="card"><div class="neon-glow"></div>
+                <h3><span class="emoji">🚀</span>CryptoSenseiTG</h3>
+                <div class="channel-photo"><img src="https://via.placeholder.com/200?text=CryptoSenseiTG+Channel" alt="CryptoSenseiTG Channel Photo"></div>
+                <p data-lang-key="crypto_sensei_desc">Твой гуру крипты с горячими инсайдами! 💰</p>
+                <p>
+                    <a href="https://t.me/CryptoSenseiTG_bot" target="_blank" data-lang-key="join">Зайти</a> | 
+                    <a href="https://t.me/CryptoSenseiTG_bot" target="_blank" data-lang-key="learn_crypto">Учить крипту</a>
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p data-lang-key="footer">🔥 Врывайся в грязный неоновый рай! 🔥</p>
+            <p>Last updated: August 06, 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-button');
+        const contents = document.querySelectorAll('.tab-content');
+        const langButtons = document.querySelectorAll('.lang-button');
+        const translations = {
+            ru: {
+                title: '🔥 Slutty Neon Paradise 🔥',
+                vip: '👑 VIP ШЛЮХИ',
+                hentai: '🔥 ХЕНТАЙ СУЧКИ',
+                tiktok: '🎥 ТИКТОК ДРАЗНИЛКИ',
+                english: '🌍 АНГЛИЙСКИЕ СУЧКИ',
+                asian: '🍜 АЗИАТСКИЕ ШЛЮХИ',
+                russian: '🇷🇺 РУССКИЕ ШЛЮХИ',
+                lgbt: '🏳️‍🌈 ЛГБТ ПОХОТЬ',
+                erotica: '🔥 ЭРОТИЧЕСКИЕ ВИКСЕНЫ',
+                bdsm: '⛓ BDSM КРАСАВИЦЫ',
+                crypto: '💸 КРИПТО КОРОЛИ',
+                vip_alynasiren_desc: 'Сочная шлюха для твоих грязных фантазий!',
+                vip_karina_desc: 'Горячая сучка, готовая к хардкору!',
+                vip_lovexxx_desc: 'Любовь без границ, только для тебя!',
+                vip_lustvika_desc: 'Похотливая Вика для твоих утех!',
+                hentai_desc: 'Аниме-шлюхи в диких, нецензурных оргиях! 😈',
+                tiktok_cx_desc: 'Короткие, сочные аниме-видео для моментального кайфа! 💥',
+                tiktok_viplx_desc: 'Эксклюзивные клипы, от которых твой член запульсирует! 😏',
+                tiktok_hotpulse_desc: 'Грязный рай с эксклюзивными короткими видео! 🔥',
+                tiktok_norulestok_desc: 'Запретные короткие видео для диких желаний! 🚀',
+                english_lokoporn_desc: 'Жесткие шлюхи без тормозов! 😏',
+                asian_club666sex_desc: 'Горячие азиатки в эксклюзивных видео! 💦',
+                russian_hublol_desc: 'Сочные русские шлюхи для жесткого кайфа! 💥',
+                russian_fapach_desc: 'Русские сучки для быстрого оргазма! 😈',
+                lgbt_lesbianlav_desc: 'Горячие лесбийские сучки в эксклюзивных видео! 🔥',
+                lgbt_trans_desc: 'Эксклюзивные транс-шлюхи для максимального кайфа! 😏',
+                lgbt_menhub_desc: 'Горячие гей-шлюхи в диких видео! 💦',
+                erotica_lotuslust_desc: 'Чувственные азиатские шлюхи для твоего кайфа! 💋',
+                erotica_redveiuh_desc: 'Эротические сучки для чистого удовольствия! 😘',
+                bdsm_blackcollar_desc: 'Экстремальные BDSM-шлюхи для смелых! 🔥',
+                crypto_binakx_desc: 'Сигналы и новости для твоего бабла! 📈',
+                crypto_sensei_desc: 'Твой гуру крипты с горячими инсайдами! 💰',
+                watch: 'Смотреть',
+                private: 'Приватка',
+                contact: 'Связаться',
+                join: 'Зайти',
+                vip_access: 'VIP Доступ',
+                learn_crypto: 'Учить крипту',
+                footer: '🔥 Врывайся в грязный неоновый рай! 🔥'
+            },
+            en: {
+                title: '🔥 Naughty Neon Paradise 🔥',
+                vip: '👑 VIP VIXENS',
+                hentai: '🔥 HENTAI BABES',
+                tiktok: '🎥 TIKTOK TEMPTATIONS',
+                english: '🌍 ENGLISH QUEENS',
+                asian: '🍜 ASIAN SEDUCTRESSES',
+                russian: '🇷🇺 RUSSIAN GODDESSES',
+                lgbt: '🏳️‍🌈 LGBT PASSION',
+                erotica: '🔥 EROTIC SIRENS',
+                bdsm: '⛓ BDSM BEAUTIES',
+                crypto: '💸 CRYPTO BOSSES',
+                vip_alynasiren_desc: 'Juicy vixen for your dirty fantasies!',
+                vip_karina_desc: 'Hot babe ready for hardcore!',
+                vip_lovexxx_desc: 'Love without limits, just for you!',
+                vip_lustvika_desc: 'Lustful Vika for your pleasure!',
+                hentai_desc: 'Anime sluts in wild, uncensored orgies! 😈',
+                tiktok_cx_desc: 'Short, spicy anime clips for instant pleasure! 💥',
+                tiktok_viplx_desc: 'Exclusive clips to make your pulse race! 😏',
+                tiktok_hotpulse_desc: 'Naughty paradise with exclusive shorts! 🔥',
+                tiktok_norulestok_desc: 'Forbidden shorts for wild desires! 🚀',
+                english_lokoporn_desc: 'Hardcore babes with no limits! 😏',
+                asian_club666sex_desc: 'Steamy Asian beauties in exclusive vids! 💦',
+                russian_hublol_desc: 'Juicy Russian vixens for hardcore thrills! 💥',
+                russian_fapach_desc: 'Russian babes for quick orgasms! 😈',
+                lgbt_lesbianlav_desc: 'Hot lesbian vixens in exclusive vids! 🔥',
+                lgbt_trans_desc: 'Exclusive trans babes for max thrills! 😏',
+                lgbt_menhub_desc: 'Hot gay studs in wild vids! 💦',
+                erotica_lotuslust_desc: 'Sensual Asian vixens for your pleasure! 💋',
+                erotica_redveiuh_desc: 'Erotic sirens for pure pleasure! 😘',
+                bdsm_blackcollar_desc: 'Extreme BDSM babes for the daring! 🔥',
+                crypto_binakx_desc: 'Signals and news to make you rich! 📈',
+                crypto_sensei_desc: 'Your crypto guru with hot insights! 💰',
+                watch: 'Watch',
+                private: 'Private Party',
+                contact: 'Hit Up',
+                join: 'Join',
+                vip_access: 'VIP Access',
+                learn_crypto: 'Learn Crypto',
+                footer: '🔥 Dive into the Naughty Neon Paradise! 🔥'
+            }
+        };
+
+        function updateLanguage(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                element.textContent = translations[lang][key] || element.textContent;
+            });
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateLanguage(btn.dataset.lang);
+            });
+        });
+
+        // Initialize with Russian
+        updateLanguage('ru');
+    </script>
+</body>
+</html>
